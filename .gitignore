@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Runtime artifacts
+logs/
+# Keep the reports directory tracked but ignore individual generated reports.
+# Comment out the next two lines if you want to commit your daily outputs.
+reports/*.md
+!reports/.gitkeep

@@ -1,0 +1,152 @@
+# =============================================================================
+# Emerging Tech Trends - Source Configuration
+# =============================================================================
+# Add, remove, or modify sources below. The scanner reads this file on each run.
+# Each section supports multiple entries. Comment out entries with a leading '#'
+# to disable them temporarily.
+#
+# After editing, simply run:
+#     python main.py
+# -----------------------------------------------------------------------------
+
+# General scanner settings
+settings:
+  # Maximum number of items to display per source section in the final report
+  max_items_per_source: 10
+  # HTTP request timeout in seconds
+  request_timeout: 15
+  # User-Agent header used for all HTTP requests
+  user_agent: "EmergingTechTrendsBot/1.0 (+https://github.com/Nolagg/emerging-tech-trends)"
+  # Directory where daily reports are written
+  output_dir: "reports"
+  # Optional: only include items published within the last N days (0 = no filter)
+  recency_days: 7
+
+# -----------------------------------------------------------------------------
+# Tech news outlets (RSS feeds)
+# -----------------------------------------------------------------------------
+# Any publication that exposes an RSS/Atom feed can be added here.
+tech_news_rss:
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+  - name: "Ars Technica"
+    url: "https://feeds.arstechnica.com/arstechnica/index"
+  - name: "Wired"
+    url: "https://www.wired.com/feed/rss"
+  - name: "MIT Technology Review"
+    url: "https://www.technologyreview.com/feed/"
+  - name: "IEEE Spectrum"
+    url: "https://spectrum.ieee.org/feeds/feed.rss"
+  - name: "VentureBeat"
+    url: "https://venturebeat.com/feed/"
+
+# -----------------------------------------------------------------------------
+# Hacker News - top stories via the official Firebase API
+# -----------------------------------------------------------------------------
+hacker_news:
+  enabled: true
+  # top | best | new
+  story_type: "top"
+  max_stories: 15
+
+# -----------------------------------------------------------------------------
+# YouTube channels
+# -----------------------------------------------------------------------------
+# Provide channel URLs (e.g., https://www.youtube.com/@mkbhd) or channel IDs.
+# The scanner resolves each URL to the channel's public RSS feed:
+#   https://www.youtube.com/feeds/videos.xml?channel_id=<CHANNEL_ID>
+# Add your favorite tech channels here.
+youtube_channels:
+  - name: "Marques Brownlee"
+    url: "https://www.youtube.com/@mkbhd"
+  - name: "Linus Tech Tips"
+    url: "https://www.youtube.com/@LinusTechTips"
+  - name: "Fireship"
+    url: "https://www.youtube.com/@Fireship"
+  - name: "Lex Fridman"
+    url: "https://www.youtube.com/@lexfridman"
+  - name: "Two Minute Papers"
+    url: "https://www.youtube.com/@TwoMinutePapers"
+  # - name: "Your channel"
+  #   url:  "https://www.youtube.com/@yourchannel"
+
+# -----------------------------------------------------------------------------
+# Substack newsletters
+# -----------------------------------------------------------------------------
+# Every Substack publication exposes an RSS feed at <publication>.substack.com/feed
+# Example: https://stratechery.substack.com/feed
+substacks:
+  - name: "Stratechery (Ben Thompson)"
+    url: "https://stratechery.com/feed/"
+  - name: "Platformer (Casey Newton)"
+    url: "https://www.platformer.news/feed"
+  - name: "One Useful Thing (Ethan Mollick)"
+    url: "https://www.oneusefulthing.org/feed"
+  - name: "Import AI (Jack Clark)"
+    url: "https://jack-clark.net/feed/"
+  - name: "The Pragmatic Engineer (Gergely Orosz)"
+    url: "https://newsletter.pragmaticengineer.com/feed"
+  # - name: "Your newsletter"
+  #   url:  "https://yourauthor.substack.com/feed"
+
+# -----------------------------------------------------------------------------
+# LinkedIn thought leaders
+# -----------------------------------------------------------------------------
+# LinkedIn does not expose an official public RSS feed for personal posts.
+# This section records the profile URLs so the report links to them; if you
+# have access to a third-party RSS bridge (e.g., rss.app, rsshub.app) you can
+# supply its feed URL via the optional `rss` key and the scanner will ingest it.
+linkedin_profiles:
+  - name: "Andrew Ng"
+    profile_url: "https://www.linkedin.com/in/andrewyng/"
+    # rss: "https://rsshub.app/linkedin/posts/andrewyng"
+  - name: "Satya Nadella"
+    profile_url: "https://www.linkedin.com/in/satyanadella/"
+  - name: "Reid Hoffman"
+    profile_url: "https://www.linkedin.com/in/reidhoffman/"
+  - name: "Allie K. Miller"
+    profile_url: "https://www.linkedin.com/in/alliekmiller/"
+  # - name: "Your thought leader"
+  #   profile_url: "https://www.linkedin.com/in/..."
+  #   rss: "https://rsshub.app/linkedin/posts/..."
+
+# -----------------------------------------------------------------------------
+# Custom RSS / Atom feeds (catch-all)
+# -----------------------------------------------------------------------------
+# Use this section for any source that doesn't fit neatly above: research blogs,
+# company engineering blogs, podcast feeds, Medium publications, etc.
+custom_feeds:
+  - name: "Google Research Blog"
+    url: "https://research.google/blog/rss/"
+  - name: "OpenAI Blog"
+    url: "https://openai.com/news/rss.xml"
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+  # - name: "Your RSS feed"
+  #   url:  "https://example.com/feed"
+
+# -----------------------------------------------------------------------------
+# Trend extraction
+# -----------------------------------------------------------------------------
+# Keywords / phrases that, when detected across multiple sources, get surfaced
+# in the "Emerging Themes" section at the top of the report.
+trend_keywords:
+  - "AI agent"
+  - "LLM"
+  - "open source"
+  - "quantum"
+  - "robotics"
+  - "chip"
+  - "GPU"
+  - "open weights"
+  - "multimodal"
+  - "reasoning"
+  - "privacy"
+  - "regulation"
+  - "startup"
+  - "funding"
+  - "cybersecurity"
+  - "climate tech"
+  - "biotech"
